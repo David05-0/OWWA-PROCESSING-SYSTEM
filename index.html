@@ -33,6 +33,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}
 img.th{max-width:100%;max-height:260px;border-radius:8px;border:1px solid var(--bd)}
 #pa{display:none}@page{size:A4;margin:10mm}@media print{body.pp>*{display:none!important}body.pp>#pa{display:block!important}body{background:#fff}.pb{page-break-after:always;height:0}.f{min-width:0!important}}
 input:not([type]),input[type=text],textarea{text-transform:uppercase}
+@page ledger{size:A4 landscape;margin:10mm}.land{page:ledger}
 </style>
 </head><body>
 <header><h1 id="ttl">OWWA Scholarship Processing System</h1><span id="who" class="chip"></span><button id="out" style="display:none">Sign out</button><div class="tabs" id="roles" style="margin:0"></div></header>
@@ -111,7 +112,8 @@ function bursHtmlOld(a,p){return `<table class="f"><tr><td colspan="3" class="c"
 <tr><td></td><td>${particulars(a)}<br><br><b>${words(a.amount)}</b></td><td class="c">Operations Training and Scholarship</td><td class="n">PHP <b>${peso(a.amount)}</b></td></tr>
 <tr><td colspan="2"><b>A. Certified:</b> Charges to appropriation/budget necessary, lawful and under my direct supervision; and supporting documents valid, proper and legal<div class="c"><br><b>${SIG.cert[0]}</b><br>${SIG.cert[1]}</div></td><td colspan="2"><b>B. Certified:</b> Budget available and utilized for the purpose/allotment necessary as indicated above<div class="c"><br><b>${SIG.bud[0]}</b><br>${SIG.bud[1]}</div></td></tr>
 <tr><td colspan="4"><b>C. Status of Utilization</b> — Utilization (a): ${peso(a.amount)} · Payable (b): ${peso(a.amount)} · Payment (c): ${p.cheque==="done"?peso(a.amount):"0.00"} · Balance not yet due (a-b): 0.00 · Due and demandable (b-c): ${p.cheque==="done"?"0.00":peso(a.amount)}</td></tr></table>`}
-function ledgerHtml(a,p){const r=ledgerRows(a,p);return `<table class="f"><tr><td colspan="7" class="c"><h3>SUBSIDIARY LEDGER</h3><div class="n" style="font-size:11px">Account Code: ${esc(a.code||"")}</div></td></tr>
+function ledgerHtml(a,p){return `<div class="land">${ledgerHtml0(a,p)}</div>`}
+function ledgerHtml0(a,p){const r=ledgerRows(a,p);return `<table class="f"><tr><td colspan="7" class="c"><h3>SUBSIDIARY LEDGER</h3><div class="n" style="font-size:11px">Account Code: ${esc(a.code||"")}</div></td></tr>
 <tr><td colspan="3"><b>TYPE OF SCHOLARSHIP:</b> ${esc(a.type||"EDSP")} – ${kindT(p)}</td><td colspan="4"><b>NAME OF OFW:</b> ${esc(a.ofwName)}</td></tr>
 <tr><td colspan="3"><b>NAME:</b> ${esc(a.name)}</td><td colspan="4"><b>JOBSITE – LB/SB:</b> ${esc(a.jobsite)}</td></tr>
 <tr><td colspan="3"><b>ADDRESS:</b> ${esc(a.address)}</td><td colspan="4"><b>GUARDIAN:</b> ${esc(a.guardian)}</td></tr>
@@ -120,7 +122,7 @@ function ledgerHtml(a,p){const r=ledgerRows(a,p);return `<table class="f"><tr><t
 <tr><td colspan="3"><b>CONTACT NUMBER:</b> ${esc(a.contact)}</td><td colspan="4"><b>DOST/CURRENTLY ENROLLED:</b> ${esc(a.enrolled||"Currently enrolled")}</td></tr>
 <tr class="c"><th>DATE</th><th>CHECK NO.</th><th>PARTICULARS</th><th>DEBIT</th><th>CREDIT</th><th>BALANCE</th><th>REMARKS</th></tr>
 ${r.map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(x.chk)}</td><td>${esc(x.part)}</td><td class="n">${x.debit?peso(x.debit):""}</td><td class="n">${x.credit?peso(x.credit):""}</td><td class="n">${peso(x.b)}</td><td>${esc(x.rem)}</td></tr>`).join("")||`<tr><td colspan="7" class="c">Generated once all requirements are verified</td></tr>`}</table>`}
-function dl(name,html){return downloads.save({filename:name+".html",data:`<!DOCTYPE html><meta charset=utf-8><style>table{width:100%;border-collapse:collapse;font:12px "Times New Roman",serif}td,th{border:1px solid #000;padding:4px 6px;vertical-align:top}.c{text-align:center}.n{text-align:right}</style>${html}`}).catch(()=>{})}
+function dl(name,html){return downloads.save({filename:name+".html",data:`<!DOCTYPE html><meta charset=utf-8><style>table{width:100%;border-collapse:collapse;font:12px "Times New Roman",serif}td,th{border:1px solid #000;padding:4px 6px;vertical-align:top}.c{text-align:center}.n{text-align:right}.land{page:ledger}@page ledger{size:A4 landscape;margin:10mm}</style>${html}`}).catch(()=>{})}
 let ledEdit=false,ledDraft=[],cases={},csFilter="all",downloads,nextCode,srchQ="",lazyLoad,listMode="s",doneKey=null,doneDoc="dv";const BC={};
 async function toData(f){if(f.type==="application/pdf"){if(f.size>1.5e6)throw new Error("PDF is over 1.5 MB. Please compress it or upload photos instead.");return await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}
 const bm=await createImageBitmap(f);for(const[m,q]of[[1400,.7],[1000,.5]]){const sc=Math.min(1,m/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",q);if(d.length<1.6e6)return d}throw new Error("Image is too large.")}
