@@ -45,7 +45,7 @@ import{getDatabase,ref as dbRef,set as dbSet,get as dbGet,onValue,runTransaction
 const MODE=/processor/i.test(location.pathname+location.search)?"processor":"scholar"; // /processor or ?portal=processor
 const TTL="OWWA Scholarship – "+(MODE==="processor"?"Processor":"Scholar")+" Portal";document.title=TTL;document.getElementById("ttl").textContent=TTL;
 document.addEventListener("input",e=>{const t=e.target,ty=(t.getAttribute("type")||"text").toLowerCase();if((t.tagName==="INPUT"&&ty==="text")||t.tagName==="TEXTAREA"){const a=t.selectionStart,b=t.selectionEnd;t.value=t.value.toUpperCase();try{t.setSelectionRange(a,b)}catch(_){}}});
-const REQUIRE_2FA=true; // processor must use an authenticator app (turn on TOTP MFA in Firebase and use database.rules.json)
+const REQUIRE_2FA=false; // 2FA is off. Processors sign in with email and password only
 const firebaseConfig={apiKey:"AIzaSyDG5YuoEVEo1pMA1Nesso5iZk9-MUjdqwM",authDomain:"owwa-processing.firebaseapp.com",databaseURL:"https://owwa-processing-default-rtdb.firebaseio.com",projectId:"owwa-processing",storageBucket:"owwa-processing.firebasestorage.app",messagingSenderId:"850727568865",appId:"1:850727568865:web:9cf07703c7afdb6c533ea0",measurementId:"G-5WZRXEV10Y"};
 const REQS=[["form","Accomplished application form"],["cor","Certificate of Registration / Enrollment"],["grades","Grades of previous term"],["oec","OFW proof (contract / OEC / passport)"],["id","Valid ID of scholar"],["bc","PSA Birth Certificate"]];
 const SIG={cert:["MARGIE F. UNGSON","OWWO IV"],acct:["MARCY LYNN L. PILIYEN","Accountant III"],rd:["DINA C. PONCIANO","Regional Director"],bud:["CARLA FRANCESCA M. SAURO","AO V/Budget Officer III"]};
