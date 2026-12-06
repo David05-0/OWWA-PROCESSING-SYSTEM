@@ -159,8 +159,8 @@ function dvHtml(a,p){const d=p.generated||today();return TB(`<tr>${TD(8,orgHead,
 <tr>${TD(2,"<b>Payee</b>")}${TD(4,`<b>${esc(String(a.name||"").toUpperCase())}</b>`)}${TD(3,"TIN/Employee No.:<br><div class='n'>N/A</div>")}${TD(3,`ORS/BURS No.: ${esc(p.bursNo||"")}`)}</tr>
 <tr>${TD(2,"<b>Address</b>")}${TD(10,`<b><u>${esc(String(a.address||"").toUpperCase())}</u></b>`)}</tr><tr>${TD(2,"<b>School</b>")}${TD(10,`<b><u>${esc(String(a.school||"").toUpperCase())}</u></b>`)}</tr>
 <tr class="c">${TD(6,"Particulars")}${TD(2,"Responsibility Center")}${TD(2,"MFO/PAP")}${TD(2,"Amount")}</tr>
-<tr>${TD(6,pt(a,p))}${TD(2,"<h3 style='font-size:22px;margin-top:30px'>GF</h3>")}${TD(2,"<div class='c' style='margin-top:30px'>Operations<br>Training and<br>Scholarship</div>")}${TD(2,`<b>PHP</b> <span style="float:right"><b>${peso(a.amount)}</b></span>`)}</tr>
-<tr>${TD(10,"<div class='c'><b>Amount Due</b></div>")}${TD(2,`<b class="n" style="display:block">${peso(a.amount)}</b>`)}</tr>
+<tr>${TD(6,pt(a,p,true)+"<br>")}${TD(2,"<h3 style='font-size:22px;margin-top:30px'>GF</h3>")}${TD(2,"<div class='c' style='margin-top:30px'>Operations<br>Training and<br>Scholarship</div>")}${TD(2,`<b>PHP</b> <span style="float:right"><b>${peso(a.amount)}</b></span>`)}</tr>
+<tr>${TD(6,`<div style="display:flex;align-items:baseline;gap:10px"><div style="flex:1;text-align:center"><b>${words(a.amount)}</b></div><b>Amount Due</b></div>`)}${TD(2,"")}${TD(2,"")}${TD(2,`<b class="n" style="display:block">${peso(a.amount)}</b>`)}</tr>
 <tr>${TD(12,`<b>A.</b> Certified: Expenses/Cash Advance necessary, lawful and incurred under my direct supervision.<div class="c"><br><u>${SIG.cert[0]}</u><br>${SIG.cert[1]}</div>`)}</tr>
 <tr>${TD(12,"<b>B. Accounting Entry:</b>")}</tr><tr class="c">${TD(6,"Account Title")}${TD(2,"UACS Code")}${TD(2,"Debit")}${TD(2,"Credit")}</tr>
 <tr class="c">${TD(6,"SCHOLARSHIP<br>CASH IN BANK<br><br>")}${TD(2,"50202020-00<br>10102020-24-01")}${TD(2,`PHP ${peso(a.amount)}`)}${TD(2,`<br>PHP ${peso(a.amount)}`)}</tr>
