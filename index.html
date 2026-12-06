@@ -5,11 +5,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7fb;--sf:#fff;--tx:#1b2333;--mu:#667085;--bd:#d6dbe6;--ac:#1d4ed8;--ok:#117a3d;--bad:#b42318;--wn:#a15c07;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f1f4fa;--sf:#fff;--tx:#16203a;--mu:#5d6b86;--bd:#dbe2ef;--ac:#1747c9;--ok:#117a3d;--bad:#b42318;--wn:#a15c07;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--sf:#181e29;--tx:#e8ecf4;--mu:#97a1b4;--bd:#2c3547;--ac:#7ea2ff;--ok:#4ade80;--bad:#f97066;--wn:#fbbf24}}
 :root[data-theme="dark"]{--bg:#10141c;--sf:#181e29;--tx:#e8ecf4;--mu:#97a1b4;--bd:#2c3547;--ac:#7ea2ff;--ok:#4ade80;--bad:#f97066;--wn:#fbbf24}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 header{padding:14px 18px;background:var(--sf);border-bottom:1px solid var(--bd);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 header h1{font-size:17px;margin:0;flex:1}
 main{max-width:1100px;margin:0 auto;padding:16px}
@@ -62,9 +62,42 @@ body.auth header{display:none}body.auth main{max-width:none;padding:0}
 .au-err{min-height:20px;margin:14px 0 0;color:var(--bad);font-size:13.5px}
 .au-foot{margin:18px 0 0;font-size:12.5px;color:var(--mu);text-align:center}
 @media(max-width:860px){.au{grid-template-columns:1fr}.au-hero{padding:26px 22px 30px;gap:18px}.au-steps{display:none}.au-hero h2{font-size:28px}.au-side{padding:20px 14px 32px;align-items:start}.au-card{padding:28px 22px}}
+/* ---- app pages ---- */
+body:not(.auth) header{background:linear-gradient(120deg,#0a2866,#12399a);color:#fff;border:0;padding:12px clamp(14px,3vw,30px);gap:14px;box-shadow:0 6px 24px -14px rgba(10,40,102,.7)}
+header #hlogo{height:42px;width:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
+header h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(15px,2.2vw,20px);letter-spacing:.2px;color:#fff}
+header .chip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);color:#fff;font-size:12px;padding:4px 11px}
+header button{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}header button:hover{background:rgba(255,255,255,.22)}
+main{max-width:1200px;padding:20px clamp(12px,3vw,28px) 48px}
+.card{border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(10,40,102,.05),0 14px 34px -22px rgba(10,40,102,.35)}
+.card>.row:first-child>b,.card>b:first-child{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px}
+button{border-radius:10px;font-weight:500;transition:background .15s,border-color .15s,transform .05s}button:hover{border-color:var(--ac)}button:active{transform:translateY(1px)}
+button.p{background:linear-gradient(135deg,#1747c9,#0f3299);box-shadow:0 6px 16px -9px rgba(10,40,102,.8)}button.p:hover{filter:brightness(1.1)}
+.tabs button{border-radius:999px;padding:7px 15px}.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+input,select,textarea{border-radius:10px;padding:9px 11px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+label{font-weight:500;letter-spacing:.1px}
+.item{border-radius:12px;padding:11px 13px;transition:box-shadow .15s,border-color .15s,transform .1s}.item:hover{border-color:var(--ac);transform:translateY(-1px)}
+.item.sel{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent),inset 4px 0 0 var(--ac)}
+.chip{font-weight:500;padding:2px 10px;background:color-mix(in srgb,var(--mu) 9%,transparent)}
+.chip.ok{background:color-mix(in srgb,var(--ok) 12%,transparent)}.chip.wn{background:color-mix(in srgb,var(--wn) 13%,transparent)}.chip.bad{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.banner{border:0;border-left:5px solid var(--ok);border-radius:12px;padding:13px 16px;background:color-mix(in srgb,var(--ok) 10%,var(--sf));font-weight:500;box-shadow:0 1px 2px rgba(10,40,102,.05)}
+.banner.wn{border-left-color:var(--wn);background:color-mix(in srgb,var(--wn) 11%,var(--sf))}.banner.bad{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--sf))}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 16px}
+.stat{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:13px 16px;border-top:4px solid var(--ac);box-shadow:0 10px 26px -22px rgba(10,40,102,.5)}
+.stat.wn{border-top-color:var(--wn)}.stat.ok{border-top-color:var(--ok)}.stat.bad{border-top-color:var(--bad)}
+.stat b{display:block;font:600 28px/1.1 Fraunces,Georgia,serif}.stat span{color:var(--mu);font-size:12.5px}
+.trk{list-style:none;margin:0 0 16px;padding:16px 14px;display:flex;background:var(--sf);border:1px solid var(--bd);border-radius:16px;overflow-x:auto;box-shadow:0 10px 26px -22px rgba(10,40,102,.5)}
+.trk li{flex:1;min-width:92px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;font-size:12.5px;color:var(--mu);text-align:center}
+.trk li:not(:last-child):after{content:"";position:absolute;top:14px;left:calc(50% + 18px);right:calc(-50% + 18px);height:2px;background:var(--bd)}
+.trk li.done:not(:last-child):after{background:var(--ac)}
+.trk i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:13px;background:var(--bg);border:2px solid var(--bd);position:relative;z-index:1}
+.trk li.done{color:var(--tx)}.trk li.done i{background:var(--ac);border-color:var(--ac);color:#fff}
+.trk li.act{color:var(--tx);font-weight:600}.trk li.act i{border-color:#e0a800;background:#fff6d6;color:#6b4e00;box-shadow:0 0 0 4px rgba(224,168,0,.2)}
+.doc{border-radius:10px}
 </style>
 </head><body>
-<header><h1 id="ttl">OWWA Scholarship Processing System</h1><span id="who" class="chip"></span><button id="out" style="display:none">Sign out</button><div class="tabs" id="roles" style="margin:0"></div></header>
+<header><img id="hlogo" alt="OWWA"><h1 id="ttl">OWWA Scholarship Processing System</h1><span id="who" class="chip"></span><button id="out" style="display:none">Sign out</button><div class="tabs" id="roles" style="margin:0"></div></header>
 <div id="pa"></div><main id="app"><p class="mu">Loading…</p></main>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -162,10 +195,10 @@ const SEL={type:["ODSP 1","ODSP 2","EDSP 1","EDSP 2"],gender:["Male","Female"],j
 const F=[["type","Type of scholarship"],["name","Full name"],["gender","Gender"],["address","Address"],["school","School"],["course","Course"],["contact","Contact number"],["ofwName","Name of OFW"],["jobsite","OFW jobsite (LB = land-based, SB = sea-based)"],["guardian","Guardian"],["ofwContact","OFW / guardian contact no."],["term","Term of scholarship (e.g. 4 years)"],["sem","Semester"],["sy","School year"],["yearLevel","Year level"],["province","Province of residence"]];
 let editReg=false;
 const REQF=["type","name","gender","jobsite","address","school","course","contact","ofwName","sem","sy","yearLevel","province"];
-function regView(a){const ed=!!a.registered,pp=getP(uid);$("#app").innerHTML=`${pp.cheque==="done"&&!ed?`<div class="banner">✅ DONE — your cheque was ${pp.doneHow==="deposited"?"deposited to your account":"released to you"}${pp.doneDate?" on "+esc(pp.doneDate):""}. Your registration has been reset: please review and resubmit it for your next processing.</div>`:""}<div class="card"><b>${ed?"Edit registration":(pp.cheque==="done"?"Register for next processing":"Scholar registration")}</b><p class="mu">Register once — your application details are set from this form. Fields marked * are required.</p><div class="grid">${F.map(([k,l])=>`<div><label>${l}${REQF.includes(k)?" *":""}</label>${SEL[k]?`<select data-f="${k}"><option value="">Select…</option>${SEL[k].map(o=>`<option${a[k]===o?" selected":""}>${o}</option>`).join("")}</select>`:`<input data-f="${k}" value="${esc(a[k])}">`}</div>`).join("")}<div><label>Scholarship amount (fixed)</label><b>EDSP: ₱30,000.00 per semester (₱60,000.00 per year) · ODSP: ₱10,000.00 per semester (₱20,000.00 per year)</b></div><div><label>Claim method</label><select data-f="claim"><option value="claim"${a.claim!=="deposit"?" selected":""}>Claim cheque at office</option><option value="deposit"${a.claim==="deposit"?" selected":""}>Deposit (I live in another province)</option></select></div></div><p class="row"><button class="p" id="reg">${ed?"Save changes":"Submit registration"}</button>${ed?'<button id="cx">Cancel</button>':""}</p><p id="rerr" class="bad"></p></div>`;
+function regView(a){const ed=!!a.registered,pp=getP(uid);$("#app").innerHTML=`${pp.cheque==="done"&&!ed?tracker(a,pp,"ok"):""}${pp.cheque==="done"&&!ed?`<div class="banner">✅ DONE — your cheque was ${pp.doneHow==="deposited"?"deposited to your account":"released to you"}${pp.doneDate?" on "+esc(pp.doneDate):""}. Your registration has been reset: please review and resubmit it for your next processing.</div>`:""}<div class="card"><b>${ed?"Edit registration":(pp.cheque==="done"?"Register for next processing":"Scholar registration")}</b><p class="mu">Register once — your application details are set from this form. Fields marked * are required.</p><div class="grid">${F.map(([k,l])=>`<div><label>${l}${REQF.includes(k)?" *":""}</label>${SEL[k]?`<select data-f="${k}"><option value="">Select…</option>${SEL[k].map(o=>`<option${a[k]===o?" selected":""}>${o}</option>`).join("")}</select>`:`<input data-f="${k}" value="${esc(a[k])}">`}</div>`).join("")}<div><label>Scholarship amount (fixed)</label><b>EDSP: ₱30,000.00 per semester (₱60,000.00 per year) · ODSP: ₱10,000.00 per semester (₱20,000.00 per year)</b></div><div><label>Claim method</label><select data-f="claim"><option value="claim"${a.claim!=="deposit"?" selected":""}>Claim cheque at office</option><option value="deposit"${a.claim==="deposit"?" selected":""}>Deposit (I live in another province)</option></select></div></div><p class="row"><button class="p" id="reg">${ed?"Save changes":"Submit registration"}</button>${ed?'<button id="cx">Cancel</button>':""}</p><p id="rerr" class="bad"></p></div>`;
 $("#reg").onclick=async()=>{const n={...a};document.querySelectorAll("[data-f]").forEach(i=>n[i.dataset.f]=i.tagName==="INPUT"?i.value.trim().toUpperCase():i.value.trim());const m=REQF.filter(k=>!n[k]);if(m.length){$("#rerr").textContent="Please complete: "+m.map(k=>F.find(x=>x[0]===k)[1]).join(", ");return}n.registered=true;n.amount=amtOf(n);n.regVer=(a.regVer||0)+1;n.regDate=a.regDate||today();n.ownerId=uid;$("#reg").disabled=true;try{if(!n.code)n.code=await nextCode();await saveA(uid,n);apps[uid]=n;editReg=false;scholarView()}catch(e){$("#reg").disabled=false;$("#rerr").textContent="Could not save: "+(e.message||e.code)}};
 if($("#cx"))$("#cx").onclick=()=>{editReg=false;scholarView()}}
-function scholarView(){const a=getA(uid),p=getP(uid);if(!a.registered||editReg){regView(a);return}const[st,cl]=status(a,p),rg=regState(a,p),appr=rg==="ok";let h="";
+function scholarView(){const a=getA(uid),p=getP(uid);if(!a.registered||editReg){regView(a);return}const[st,cl]=status(a,p),rg=regState(a,p),appr=rg==="ok";let h=tracker(a,p,rg);
 if(p.cheque==="ready")h+=`<div class="banner">✅ Your cheque is ready for claiming at OWWA RO-CAR, 2/F Gestdan Centrum, Bokawkan Rd, Baguio City. Please bring a valid ID${p.chequeNo?` (Check No. ${esc(p.chequeNo)})`:""}.</div>`;
 if(p.cheque==="deposit")h+=`<div class="banner wn">🏦 Your cheque is being deposited. Since you are in another province, please await the deposit to your account${p.chequeNo?` (Check No. ${esc(p.chequeNo)})`:""}.</div>`;
 if(p.cheque==="done")h+=`<div class="banner">✅ DONE — your cheque was ${p.doneHow==="deposited"?"deposited to your account":"released to you"}${p.doneDate?" on "+esc(p.doneDate):""}. Your application is complete.</div>`;
@@ -190,7 +223,10 @@ const rows=es.slice().sort((x,y)=>x.cycle-y.cycle).map(h=>({d:(h.p&&h.p.generate
 if(p.generated&&p.cheque!=="done"&&!es.some(h=>h.cycle===cur)){const a=apps[id];rows.push({d:p.generated,chk:p.chequeNo||"",part:`Approved scholarship allocation (${kind(p)}) – ${a.sem||""} SY ${a.sy||""}`,debit:amtOf(a),credit:0,rem:p.cheque==="ready"?"Cheque ready for claiming":p.cheque==="deposit"?"For deposit":"",cyc:cur})}
 p2.ledger=rows;p2.history=es.map(h=>({...h,l:rows.filter(r=>r.cyc<=h.cycle)}));saveP(id,p2).catch(()=>{})})}
 const dh=x=>doneDoc==="dv"?dvHtml(x.a,x.p):doneDoc==="burs"?bursHtml(x.a,x.p):ledgerHtml(x.a,{...x.p,ledger:x.l||[]});
-function modeBar(){return `<div class="tabs"><button class="${listMode==="s"?"on":""}" data-lm="s">Scholars</button><button class="${listMode==="d"?"on":""}" data-lm="d">Done applications (${doneRows().length})</button></div>`}
+function statBar(){const ids=Object.keys(apps);let pr=0,rv=0,cq=0,cs=0,dn=0;ids.forEach(id=>{const a=apps[id],p=procs[id]||{},st=status(a,p)[0];if(st==="Registration pending")pr++;if(st==="For review")rv++;if(p.cheque==="ready"||p.cheque==="deposit")cq++;if((cases[id]||{}).s==="pending")cs++;dn+=(p.history||[]).length});
+return `<div class="stats">${[["Scholars",ids.length,""],["Registration pending",pr,"wn"],["For review",rv,""],["Cheque out",cq,"ok"],["Done",dn,"ok"],["For case study",cs,"bad"]].map(([l,n,c])=>`<div class="stat ${c}"><b>${n}</b><span>${l}</span></div>`).join("")}</div>`}
+function tracker(a,p,rg){const steps=["Registered","Approved","Requirements","Documents","Cheque","Done"];const act=p.cheque==="done"&&!a.registered?6:!a.registered?0:rg!=="ok"?1:!p.generated?2:(p.cheque==="ready"||p.cheque==="deposit")?4:3;return `<ol class="trk">${steps.map((t,i)=>`<li class="${i<act?"done":i===act?"act":""}"><i>${i<act?"✓":i+1}</i><span>${t}</span></li>`).join("")}</ol>`}
+function modeBar(){return statBar()+`<div class="tabs"><button class="${listMode==="s"?"on":""}" data-lm="s">Scholars</button><button class="${listMode==="d"?"on":""}" data-lm="d">Done applications (${doneRows().length})</button></div>`}
 function bindBar(){document.querySelectorAll("[data-lm]").forEach(b=>b.onclick=()=>{listMode=b.dataset.lm;procView()})}
 function doneView(){const rows=doneRows().filter(({id,h})=>!srchQ||(`${(h.a||{}).name||""} ${(h.a||{}).code||""}`).toLowerCase().includes(srchQ.toLowerCase()));
 const sel2=rows.find(({id,h})=>doneKey===id+"|"+h.cycle);
@@ -257,6 +293,7 @@ $("#eye").onclick=()=>{const p=$("#pw"),h=p.type==="password";p.type=h?"text":"p
 ["em","pw","sc"].forEach(i=>{const e=$("#"+i);if(e)e.onkeydown=k=>{if(k.key==="Enter")$("#si").click()}});
 const go=fn=>async()=>{try{await fn(auth,$("#em").value.trim(),$("#pw").value)}catch(e){$("#le").textContent=String(e.code||e.message).replace("auth/","").replace(/-/g," ")}};$("#si").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}catch(e){if(e.code==="auth/multi-factor-auth-required"){mfaPrompt(getMultiFactorResolver(auth,e));return}$("#le").textContent=String(e.code||e.message).replace("auth/","").replace(/-/g," ")}};$("#su").onclick=async()=>{const em=$("#em").value.trim(),pw=$("#pw").value;let msg="";creating=true;try{if(MODE==="processor"){const code=$("#sc").value.trim();if(!code)throw{code:"enter the setup code from your administrator"};const c=await createUserWithEmailAndPassword(auth,em,pw);try{await update(dbRef(rtdb),{["staffCode/"+c.user.uid]:code,["staff/"+c.user.uid]:true})}catch(e){await deleteUser(c.user).catch(()=>{});throw{code:"wrong setup code, account not created"}}}else await createUserWithEmailAndPassword(auth,em,pw);creating=false;location.reload();return}catch(e){msg=String(e.code||e.message).replace("auth/","").replace(/-/g," ")}creating=false;loginUI(msg)}}
 nextCode=async()=>{const r=await runTransaction(dbRef(rtdb,"counters/scholar"),c=>(c||0)+1);return"OWWA-SCH-"+new Date().getFullYear()+"-"+String(r.snapshot.val()).padStart(4,"0")};
+$("#hlogo").src=LOGO;
 $("#out").onclick=()=>signOut(auth);
 let creating=false;
 onAuthStateChanged(auth,async u=>{if(creating)return;subs.forEach(f=>f());subs=[];apps={};procs={};cases={};sel=null;
