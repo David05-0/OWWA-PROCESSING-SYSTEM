@@ -559,6 +559,12 @@ const go=fn=>async()=>{try{await fn(auth,$("#em").value.trim(),$("#pw").value)}c
 nextCode=async()=>{const r=await runTransaction(dbRef(rtdb,"apps/_counter"),c=>(c||0)+1);return"OWWA-SCH-"+new Date().getFullYear()+"-"+String(r.snapshot.val()).padStart(4,"0")};
 $("#hlogo").src=LOGO;$("#splogo").src=LOGO;
 $("#out").onclick=()=>signOut(auth);
+const IDLE_MS=30*60*1000;let idleT=0,lastAct=Date.now();
+function idleOut(){if(!auth.currentUser)return;pendingMsg="You were signed out after 30 minutes of inactivity. Please sign in again.";signOut(auth)}
+function idleReset(){lastAct=Date.now();clearTimeout(idleT);if(auth.currentUser)idleT=setTimeout(idleOut,IDLE_MS)}
+["pointerdown","keydown","scroll","touchstart","mousemove"].forEach(ev=>window.addEventListener(ev,()=>{if(Date.now()-lastAct>1000)idleReset()},{passive:true}));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&auth.currentUser&&Date.now()-lastAct>=IDLE_MS)idleOut()});
+onAuthStateChanged(auth,u=>{u?idleReset():clearTimeout(idleT)});
 let creating=false;
 onAuthStateChanged(auth,async u=>{if(creating)return;L.a=L.p=0;watching.clear();Object.keys(extra).forEach(k=>delete extra[k]);if(u)showSplash("Loading your data…");subs.forEach(f=>f());subs=[];apps={};procs={};cases={};sel=null;
 if(!u){loginUI();return}document.body.classList.remove("auth");
